@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: db
+    hostname: db
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_DB: ${DB_NAME}
+    networks:
+      - service-web
+    volumes:
+      - db:/var/lib/postgresql/data
+
+  backend: 
+    container_name: backend_hr
+    hostname: backend_hr
+    restart: always
+    build:
+      context: "./backend"
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      PROXY_USERNAME: ${PROXY_USERNAME}
+      PROXY_PASS: ${PROXY_PASS}
+      PROXY_ENDPOINT: ${PROXY_ENDPOINT}
+    ports:
+      - "8000:8000"
+    networks:
+      - service-web
+    depends_on:
+      - db
+
+networks:
+  service-web:
+    driver: bridge
+
+volumes:
+  db: {}

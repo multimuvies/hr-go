@@ -1,0 +1,21 @@
+a:hover{
+  color: #335CFF;
+}
+body {
+  height: 100%;
+  background-color: #F0F0F0;
+  min-width: 100%;
+  font-family: "ManropeRegular";
+}
+#root {
+  width: 100%;
+}
+.form {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-align: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  min-width: 100vw;
+}

@@ -1,0 +1,13 @@
+@font-face {
+    font-family: "ManropeRegular";
+    src: local("ManropeRegular"),
+        url("../../fonts/Manrope/Manrope-Regular.ttf") format("truetype");
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "ManropeMedium";
+    src: local("ManropeMedium"),
+        url("../../fonts/Manrope/Manrope-Medium.ttf") format("truetype");
+    font-weight: normal;
+}
